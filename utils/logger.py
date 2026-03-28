@@ -5,7 +5,6 @@
 import logging
 import sys
 from pathlib import Path
-from datetime import datetime
 
 
 def setup_logger(name: str = "vacancy_parser", log_file: str = "parser.log") -> logging.Logger:
@@ -40,6 +39,7 @@ def setup_logger(name: str = "vacancy_parser", log_file: str = "parser.log") -> 
 
     # File handler
     log_path = Path(log_file)
+    log_path.parent.mkdir(parents=True, exist_ok=True)
     file_handler = logging.FileHandler(log_path, encoding='utf-8')
     file_handler.setLevel(logging.DEBUG)
     file_handler.setFormatter(formatter)
