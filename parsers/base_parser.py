@@ -17,7 +17,7 @@ class Vacancy:
     city: str  # Город
     salary_from: Optional[int]  # Зарплата от
     salary_to: Optional[int]  # Зарплата до
-    salary_currency: str  # Валюта
+    salary_currency: Optional[str]  # Валюта
     experience_text: str  # Текстовое описание опыта
     experience_years: int  # Опыт в годах (0, 1, 3, -1)
     employment_type: str  # Тип занятости
@@ -44,7 +44,7 @@ class Vacancy:
             "График работы": self.schedule,
             "Краткое описание": self.description,
             "Условия работы": self.conditions,
-            "Ключевые навыки": ", ".join(self.skills) if self.skills else "не указано",
+            "Ключевые навыки": ", ".join([s for s in self.skills if s]) if self.skills else "не указано",
             "Просмотров": self.views,
             "Откликов": self.applications,
             "Дата публикации": self.published_date,
