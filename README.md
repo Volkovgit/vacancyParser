@@ -90,3 +90,47 @@ python main.py --period 14 --output my_vacancies.xlsx
 - SuperJob (API или HTML парсинг)
 - Avito (HTML парсинг)
 - Хабр Карьера (HTML парсинг)
+
+## Troubleshooting
+
+### Ошибка "Module not found"
+
+Убедитесь, что установили все зависимости:
+
+```bash
+pip install -r requirements.txt
+```
+
+### Ошибка "Playwright not installed"
+
+Для работы с Avito нужны браузеры:
+
+```bash
+playwright install chromium
+```
+
+### Нет вакансий с Avito
+
+Avito использует JavaScript, могут быть проблемы с headless режимом. Проверьте логи в `parser.log`.
+
+### Мало вакансий
+
+1. Попробуйте увеличить период: `python main.py --period 14`
+2. Проверьте логи для деталей ошибок
+3. Некоторые сайты могут временно недоступны
+
+### Блокировка по rate limit
+
+Если получаете 429 ошибки, увеличьте задержки в `config.py`:
+
+```python
+PARSER_CONFIG = {
+    "delay_min": 2.0,  # Увеличить
+    "delay_max": 5.0,  # Увеличить
+    ...
+}
+```
+
+## Логи
+
+Скрипт создаёт файл `parser.log` с детальной информацией о работе. Проверьте его при проблемах.
